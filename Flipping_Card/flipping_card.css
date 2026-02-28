@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #121321;
+    color: #fff;
+    perspective: 1000px;
+    /*3D dikhane ke liye*/
+}
+
+section::before {
+    content: "";
+    position: absolute;
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    transform: translate(-220px, -140px);
+    background: linear-gradient(90deg, #9c27b0, #f3f5f5);
+}
+
+section::after {
+    content: "";
+    position: absolute;
+    height: 200px;
+    width: 200px;
+    border-radius: 50%;
+    transform: translate(220px, 140px);
+    background: linear-gradient(90deg  , #f3f5f5, #9c27b0);
+}
+
+.container {
+    position: relative;
+    height: 300px;
+    width: 480px;
+    z-index: 100;
+    transition: 0.6s;
+    transform-style: preserve-3d;
+}
+
+.container:hover {
+    transform: rotateY(180deg);
+}
+
+.card {
+    position: absolute;
+    height: 100%;
+    width: 100%;
+    padding: 25px;
+    border-radius: 25px;
+    backdrop-filter: blur(25px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backface-visibility: hidden;
+    /* Ensure backface-visibility is set */
+    transform-style: preserve-3d;
+
+}
+
+.front-face {
+    backface-visibility: hidden;
+}
+
+.front-face {
+    height: 300px;
+    width: 480px;
+    border-radius: 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    margin: 30px;
+}
+
+.bank-details {
+    display: flex;
+    gap: 20px;
+    margin-left: 15px;
+}
+
+.chip {
+    margin-right: 15px;
+}
+
+.card-details {
+    display: flex;
+    margin-left: 15px;
+}
+
+.name-number h6 {
+    margin-bottom: 7px;
+    font-size: 16px;
+    font-weight: 100;
+    color: #fff;
+}
+
+.name-number h5 {
+    margin-bottom: 12px;
+    font-size: 20px;
+    font-weight: 200;
+    color: #fff;
+}
+
+.valid-date {
+    align-self: flex-end;
+    margin-left: 120px;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
+
+.back-face {
+  border: none;
+  padding: 15px 25px 25px 25px;
+  transform: rotateY(180deg);
+  backface-visibility: hidden; 
+  /* Ensure backface-visibility is set */
+}
+.back-face h6 {
+  font-size: 8px;
+}
+.back-face .magnetic-strip {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  height: 45px;
+  width: 100%;
+  background: #000;
+}
+.back-face .signature {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 80px;
+  height: 40px;
+  width: 85%;
+  border-radius: 6px;
+  background: repeating-linear-gradient(#fff,
+      #fff 3px,
+      #efefef 0px,
+      #efefef 9px);
+}
+.signature i {
+  color: #000;
+  font-size: 12px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background-color: #fff;
+  margin-right: -30px;
+  z-index: -1;
+}
+.back-face h5 {
+  font-size: 8px;
+  margin-top: 15px;
+}
